@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { AtlasIcon, ArrowRightIcon } from '../components/icons';
 
 // --- Data ---
@@ -20,14 +21,16 @@ const featuredStories = [
 
 const topStories = [
   {
+    id: 'nepal',
     location: 'Kathmandu, Nepal',
     date: 'March 06, 2025',
     readTime: '5 min read',
     title: 'The Unexpected Guide',
-    excerpt: 'Ella, a solo traveler, struggled with directions to Swayambhunath Stupa. A street kid noticed her confusion and, with a bright smile, led her up the steps. As they reached the top, the golden stupa glowing in the sunset, she handed him some money. He refused, simply saying, “Just tell others that Kathmandu is beautiful.”',
+    excerpt: 'Ella, a solo traveler, struggled with directions to Swayambhunath Stupa. A street kid noticed her confusion and, with a bright smile, led her up the steps. As they reached the top, the golden stupa glowing in the sunset, she handed him some money. He refused, simply saying, "Just tell others that Kathmandu is beautiful."',
     imageUrl: 'https://picsum.photos/seed/nepal/600/400',
   },
   {
+    id: 'peru',
     location: 'Cuzco, Peru',
     date: 'Feb 27, 2025',
     readTime: '7 min read',
@@ -36,6 +39,7 @@ const topStories = [
     imageUrl: 'https://picsum.photos/seed/peru/600/400',
   },
   {
+    id: 'boston',
     location: 'Boston, USA',
     date: 'Feb 7, 2025',
     readTime: '6 min read',
@@ -44,6 +48,7 @@ const topStories = [
     imageUrl: 'https://picsum.photos/seed/boston/600/400',
   },
   {
+    id: 'tokyo',
     location: 'Tokyo, Japan',
     date: 'April 2, 2025',
     readTime: '12 min read',
@@ -135,9 +140,9 @@ const TopStoryCard: React.FC<{ story: TopStory }> = ({ story }) => (
       </div>
       <h3 className="text-2xl font-bold text-gray-800 mb-2">{story.title}</h3>
       <p className="text-gray-600 mb-4 text-sm leading-relaxed flex-grow">{story.excerpt}</p>
-      <a href="#" className="flex items-center gap-2 text-blue-600 font-semibold hover:underline mt-auto">
+      <Link to={`/stories/${story.id || 'default'}`} className="flex items-center gap-2 text-blue-600 font-semibold hover:underline mt-auto">
         Read Full Story <ArrowRightIcon className="w-4 h-4" />
-      </a>
+      </Link>
     </div>
   </article>
 );

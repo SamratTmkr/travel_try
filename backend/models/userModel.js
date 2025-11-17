@@ -7,11 +7,28 @@ const userSchema = new mongoose.Schema({
     },
     email :{
         type:String,
-        required: true
+        required: true,
+        unique: true
     },
     password:{
         type:String,
         required:true
+    },
+    phone:{
+        type:String,
+        default:''
+    },
+    address:{
+        type:String,
+        default:''
+    },
+    avatar:{
+        type:String,
+        default:''
+    },
+    coverPhoto:{
+        type:String,
+        default:''
     },
     role:{
         type: Number,
@@ -21,6 +38,14 @@ const userSchema = new mongoose.Schema({
     isVerified:{
         type:Boolean,
         default:false
+    },
+    verificationCode:{
+        type:String,
+        default:null
+    },
+    verificationCodeExpires:{
+        type:Date,
+        default:null
     }
 },{timestamps:true})
 

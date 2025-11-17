@@ -6,5 +6,5 @@ router.get('/getallorders',getAllOrders)
 router.get('/getorderdetails/:id',getOrderDetails)
 router.get('/getordersbyuser/:userId',getAllOrdersByUser)
 router.put('/updateorder/:id',updateOrder)
-router.delete('.deleteorder/:id',deleteOrder)
-module.exports = router 
+router.delete('/deleteorder/:id', deleteOrder)
+module.exports = router
